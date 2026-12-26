@@ -10,6 +10,8 @@
 #include "cgeMat.h"
 #include "graphics.h"
 #include <vector>
+#include <cstdio>
+#include <cstring>
 
 using namespace CGE;
 using namespace std;
@@ -152,7 +154,7 @@ public:
 
 	virtual void render(const Mat4& mvp, const Vec4f& viewPort)
 	{
-		setcolor(0);
+		setcolor(BLACK);
 		m_winCoords.resize(m_vecPositions.size());
 		auto winIter = m_winCoords.begin();
 		memset(m_winCoords.data(), 0xff, m_winCoords.size() * sizeof(m_winCoords[0]));
@@ -274,7 +276,7 @@ public:
 
 	void render(const Mat4& mvp, const Vec4f& viewPort)
 	{
-		setcolor(0x333366);
+		setcolor(EGERGB(0x33, 0x33, 0x66));
 		m_matrix = Mat4::makeTranslation(0.0f, 0.0f, 350.0f) * Mat4::makeXRotation(M_PI * 0.5f) * Mat4::makeYRotation(m_rot += 0.02f);
 		Object3d::render(mvp, viewPort);
 	}
@@ -331,7 +333,7 @@ int main()
 	initgraph(SCREEN_WIDTH, SCREEN_HEIGHT, INIT_RENDERMANUAL);
 	setcaption("Soft Scene Roaming by wysaid.");
  	setbkmode(TRANSPARENT);
-	setfillcolor(0xaaaaaa);
+	setfillcolor(EGERGB(0xaa, 0xaa, 0xaa));
 
 	Scene scene(SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -353,7 +355,7 @@ int main()
 	for (; is_run(); delay_fps(60))
 	{
 		bar(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-		setcolor(0);
+		setcolor(BLACK);
 		
 		if (keystate('A') || keystate(key_left))
 			scene.goLeft(motion);
@@ -439,7 +441,7 @@ int main()
 			sprintf(textBuffer, "使用方向键控制视点移动, 鼠标按住不放拖动视角\n空格键跳跃, 鼠标滚轮调节视景区\neye: %g, %g\nheight: %g\nlook dir: %g, %g", eye[0], eye[1], scene.eyeZ(), scene.lookDirXY()[0], scene.lookDirXY()[1]);
 
 		++frameCount;
-		setcolor(0x773333);
+		setcolor(EGERGB(0x77, 0x33, 0x33));
 		outtextrect(20, 20, 500, 200, textBuffer);
 	}
 
