@@ -11,6 +11,7 @@
 #include "graphics.h"
 #include <vector>
 #include <cstdio>
+#include <cstring>
 
 using namespace CGE;
 using namespace std;
